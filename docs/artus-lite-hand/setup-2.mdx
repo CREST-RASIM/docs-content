@@ -1,0 +1,310 @@
+---
+title: Setup 2
+---
+
+[https\://github.com/Sarcomere-Dynamics/Sarcomere_Dynamics_Resources](https://github.com/Sarcomere-Dynamics/Sarcomere_Dynamics_Resources)
+
+## Setting up Artus Lite VMWare
+
+1. Download Danh’s Ubuntu Image labeled “ROS Artus VM Image” on the drive
+2. Click “Create a Virtual Machine”
+3. Selected the .iso file downloaded
+4. Click Customize Hardware
+5. Select these customizations (my recommendation):
+   1. Storage \- 20GB
+   2. RAM \- 8GB
+   3. Total cores \- 8
+
+### To start the Artus Lite GUI robotic arm using VMWare
+
+1. Login using these credentials:
+   1. Username: User
+   2. Password: 1234
+2. Open terminal and type in the following commands:
+   1. Tip: to copy and paste through VM, click “Edit” dropdown at the top left, then click Paste
+
+```bash
+user@ros2-artus-vm:\~\$ sudo \-i
+\[sudo\] password for user: 1234
+root @ros2-artus-vm:\~\# cd Sarcomere_Dynamics_Resources/examples/Control/ArtusLiteControl/GUIControlV2
+root@ros2-artus-vm:\~/Sarcomere_Dynamics_Resources/examples/Control/ArtusLiteControl/GUIControlV2\# bash gui.sh
+```
+
+![](./media/lite-gui-vmware-bash.png)
+
+![](./media/lite-gui-vmware-linux.png)
+
+### To start the Artus Lite API robotic arm using VMWare:
+
+1. Login using these credentials:
+   1. Username: User
+   2. Password: 1234
+2. Open terminal and type in the following commands:
+   1. Tip: to copy and paste through VM, click “Edit” dropdown at the top left, then click Paste
+
+```bash
+user@ros2-artus-vm:\~\$ sudo \-i
+\[sudo\] password for user: 1234
+```
+
+3. First, check if the hand is connected to your VM. In the terminal, type this command to see if the device is connected. It should return something called “Future Technology Devices International”:
+
+```bash
+lsusb
+```
+
+![](./media/lsusb-bash.png)
+
+4. Next, find which port is being used. You can use this command to find it. It will be different for others. This will be what you will put in the future .yaml files:
+
+```bash
+ls \-l /dev/ttyUSB\*
+```
+
+![](./media/find-port-bash.png)
+
+5. On the terminal, ensure you are on this path:
+
+```bash
+cd .\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources
+```
+
+6. Configure the port in the “artus_config.yaml” file by typing this into the terminal:
+
+```bash
+gedit \\examples\\general_example\\config\\artus_config.yaml
+```
+
+7. Ensure that line 8 has the correct port. It will be different for others.
+
+```
+communication_channel_identifier: 'ttyUSB0'
+```
+
+8. Finally, to start the API, type these into terminal
+
+```bash
+root @ros2-artus-vm:\~\# cd Sarcomere_Dynamics_Resources/examples/general_example
+root@ros2-artus-vm:\~/Sarcomere_Dynamics_Resources/examples/general_example\# python3 general_example.py
+```
+
+![](./media/start-api-bash.png)
+
+## Set up Artus Lite GUI on VSCode:
+
+1. Download the entire [Sarcomere_Dynamics_Resources](https://github.com/Sarcomere-Dynamics/Sarcomere_Dynamics_Resources/tree/main?tab=readme-ov-file) repository
+   1. Click the dropdown arrow next to the green “Code” at the top right
+   2. Click download Zip
+   3. Extract the folder
+2. Open the extracted folder with VSCode
+
+```
+Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources
+```
+
+3. Ensure the folder name is the exact same as this
+4. [Download Python](https://www.python.org/downloads/) version v3.10+
+5. (IF USING WINDOWS) install the virtual [COM port driver](https://ftdichip.com/drivers/vcp-drivers/)
+6. On the VSCode terminal, install ArtusAPI:
+
+```bash
+pip install ArtusAPI
+```
+
+7. On the terminal, ensure you are on the correct path to download the requirements.txt:
+
+```bash
+\>cd \\examples\\Control\\ArtusLiteControl\\GUIControlV2
+\>pip install \-r requirements.txt
+```
+
+8. Then, activate the venv environment by typing this into the terminal (exact PATH will differ):
+
+```bash
+c:\\Users\\admin\\Downloads\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources\\.venv\\Scripts\\Activate.ps1
+```
+
+9. Change PORT in these to match your own
+
+```bash
+.\\Sarcomere_Dynamics_Resources\\ArtusAPI\\artus_api.py (line 35\)
+.\\Sarcomere_Dynamics_Resources\\examples\\general_example\\config\\artus_config.yaml (line 8\)
+```
+
+To start the Artus Lite API robotic arm using VSCode:
+
+1. On the terminal, ensure you are on this path:
+
+```bash
+cd .\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources
+```
+
+2. Configure the port in the “artus_config.yaml” file by typing this into the terminal:
+
+```bash
+cd \\examples\\general_example\\config\\artus_config.yaml
+```
+
+3. Ensure that line 8 has the correct COM port. It will be different for others.
+
+```bash
+communication_channel_identifier: 'COM4'
+```
+
+4. Type this into the terminal:
+
+```bash
+python examples\\general_example\\general_example.py
+```
+
+5. If an error occurs, you might have a different Python version installed. Replace “python” with “python3”:
+
+```bash
+python3 examples\\general_example\\general_example.py
+```
+
+![](./media/start-api-py.png)
+
+### To start the Artus Lite GUI robotic arm using VSCode:
+
+1. Open up the gui.bat file here in this pathway
+
+```ps
+.\\examples\\Control\\ArtusLiteControl\\GUIControlV2\\gui.bat
+```
+
+2. Find your exact python file by typing this in the terminal:
+
+```ps
+Get-ChildItem \-Path C:\\Users\\admin\\Downloads \-Recurse \-Filter "python.exe" 2\>\$null
+```
+
+3. The directory it returns \+ “python.exe” will be your python path
+   1. For example, mine was `C:\\Users\\admin\\Downloads\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources\\.venv\\Scripts`
+   2. Meaning I would just have to add “\\python.exe” to the end, meaning my path will be `C:\\Users\\admin\\Downloads\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources\\.venv\\Scripts\\python.exe`
+4. Add that to the file after the `set PYTHON_PATH=` in blue font:
+
+```ps
+@echo off
+@REM REM Set variable for python path (update the path accordingly)
+set PYTHON_PATH=C:\\Users\\admin\\Downloads\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources\\.venv\\Scripts\\python.exe
+@REM REM Launch first terminal and run the first script
+start "Artus Lite GUI" cmd /k "%PYTHON_PATH% ..\\..\\Tracking\\gui_data_v2\\artus_lite_gui.py & echo Press Enter to close... & pause"
+@REM REM Wait for 5 seconds before launching the next terminal
+timeout /t 5
+@REM REM Launch second terminal and run the second script
+start "GUI Controller" cmd /k "%PYTHON_PATH% gui_controller.py & echo Press Enter to close... & pause"
+```
+
+![](./media/lite-gui-bat.png)
+
+6. Configure the port in the “artus_config.yaml” file by typing this into the terminal:
+
+```ps
+gedit .\\Sarcomere_Dynamics_Resources\\examples\\Control\\configuration\\robot_config.yaml
+```
+
+7. Ensure that either line 6 or 18 (depending on whether the hand is left or right) has the correct COM port. It will be different for others.
+
+```
+communication_channel_identifier: 'COM4'
+```
+
+5. Go to the GUI path by typing this in the terminal:
+
+```ps
+cd C:\\Users\\admin\\Downloads\\Sarcomere_Dynamics_Resources\\Sarcomere_Dynamics_Resources/examples/Control/ArtusLiteControl/GUIControlV2
+```
+
+6. Next, type this into the terminal to run the GUI:
+
+```ps
+.\\gui.bat
+```
+
+![](./media/lite-gui-vscode.png)
+
+### To start the Artus Lite ROS robotic arm using VMWare:
+
+1. First, check if the hand is connected to your VM. In the terminal, type this command to see if the device is connected. It should return something called “Future Technology Devices International”:
+
+```bash
+lsusb
+```
+
+![][image3]
+
+2. Next, find which port is being used. You can use this command to find it. It will be different for others. This will be what you will put in the future .yaml files:
+
+```bash
+ls \-l /dev/ttyUSB\*
+```
+
+![][image4]
+
+3. Configure the port in the “artuslite_params.yaml” file by typing this into the terminal:
+
+```bash
+gedit
+Sarcomere_Dynamics_Resources\\ros2\\artuslite_ws\\src\\artuslite_ros_api\\config\\artuslite_params.yaml
+```
+
+4. Ensure that either line 5 has the correct COM port. It will be different for others.
+
+```
+communication_channel_identifier: 'ttyUSB0'
+```
+
+5. Repeat steps 1 & 2, but edit this file instead:
+
+```bash
+gedit
+Sarcomere_Dynamics_Resources\\ros2\\artuslite_ws\\install\\artus_lite_api\\share\\artuslite_ros_api\\config\\artuslite_params.yaml
+```
+
+6. Go to the correct directory.
+
+```bash
+cd Sarcomere_Dynamics_Resources/ros2/artuslite_ws
+```
+
+7. Next, build the package.
+
+```bash
+colcon build
+```
+
+8. ONLY IF step 6 results in an error, download colcon. Type this in the terminal to download:
+
+```bash
+python \-m pip install \-U colcon-common-extensions
+```
+
+9. After that, run the setup script. Type this into the terminal:
+
+```bash
+source install/setup.bash
+
+source install/setup.sh
+```
+
+10. Finally, to run ROS, type this into the terminal:
+
+```bash
+ros2 launch artuslite_ros_api artuslite_launch.py
+```
+
+11. You can control the hand by publishing messages to the “/artuslite_joint_command’ topic. Below is an example:
+
+```bash
+ros2 topic pub /artuslite_joint_command sensor_msgs/JointState "{name: \['thumb1', 'thumb2', 'thumb3', 'thumb4', 'index1', 'index2', 'index3', 'middle1', 'middle2', 'middle3', 'ring1', 'ring2', 'ring3', 'pinky1', 'pinky2', 'pinky3'\], position: \[10, 20, 15, 40, 10, 35, 45, 10, 50, 55, 10, 65, 70, 10, 50, 55\]}"
+```
+
+12. To receive feedback from the hand, subscribe to the `/artuslite_joint_feedback` topic:
+
+```bash
+ros2 topic echo /artuslite_joint_feedback
+```
+
+13. e
+14.
