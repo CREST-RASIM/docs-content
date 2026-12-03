@@ -1,0 +1,36 @@
+name: Update Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-docs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: crest-rasim/docs
+          ref: main
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: Update content
+        run: |
+          git submodule update --init --remote content
+          git add content
+          git diff --cached --quiet && exit 0
+
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "docs: update content to $(git -C content rev-parse --short HEAD)"
+
+          git push origin main
