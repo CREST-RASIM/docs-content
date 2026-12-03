@@ -1,6 +1,6 @@
 {
   "title": "Epson",
-  "icon": "Hand",
+  "icon": "RobotArm",
   "root": true,
   "pages": [
     "index",

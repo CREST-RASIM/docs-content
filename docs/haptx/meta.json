@@ -1,6 +1,12 @@
 {
   "title": "HaptX Glove",
-  "icon": "Hand",
+  "icon": "RectangleGoggles",
   "root": true,
-  "pages": ["..."]
+  "pages": [
+    "index",
+    "setup",
+    "---Guides---",
+    "...guides",
+    "..."
+  ]
 }
